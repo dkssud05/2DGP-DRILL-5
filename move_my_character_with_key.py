@@ -6,6 +6,7 @@ character = load_image('animation_sheet.png')
 
 def handle_events():
     global running
+    global x, y
 
     events = get_events()
     for event in events:
