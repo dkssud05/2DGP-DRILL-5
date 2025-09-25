@@ -58,6 +58,15 @@ while running:
     x += dir_x * 5
     y += dir_y * 5
 
+    if x < 30:
+        x = 30
+    elif x > 1250:
+        x = 1250
+    if y < 40:
+        y = 40
+    elif y > 984:
+        y = 984
+
     frame = (frame + 1) % 8
     delay(0.05)
 
