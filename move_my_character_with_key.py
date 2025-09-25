@@ -8,6 +8,7 @@ def handle_events():
     global running
     global x, y
     global dir_x, dir_y
+    global last_dir
 
     events = get_events()
     for event in events:
@@ -42,7 +43,14 @@ running = True
 while running:
     clear_canvas()
     grass.draw(640, 512)
-    character.clip_draw(frame * 100, 100, 100, 100, x, y)
+
+    if dir_x < 0:
+        character.clip_draw(frame * 100, 0, 100, 100, x, y)
+    elif dir_x > 0:
+        character.clip_draw(frame * 100, 100, 100, 100, x, y)
+    else:
+        character.clip_draw(frame * 100, 200, 100, 100, x, y)
+
 
     update_canvas()
     handle_events()
