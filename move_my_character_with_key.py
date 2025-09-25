@@ -17,8 +17,10 @@ def handle_events():
         elif event.type == SDL_KEYDOWN:
             if event.key == SDLK_RIGHT:
                 dir_x += 1
+                last_dir = 'right'
             elif event.key == SDLK_LEFT:
                 dir_x -= 1
+                last_dir = 'left'
             elif event.key == SDLK_UP:
                 dir_y += 1
             elif event.key == SDLK_DOWN:
@@ -35,10 +37,11 @@ def handle_events():
             elif event.key == SDLK_DOWN:
                 dir_y += 1
 
-x, y = 640, 512
+x, y = 800 // 2, 90
 dir_x, dir_y = 0, 0
-frame = 0
 running = True
+frame = 0
+last_dir = 'right'
 
 while running:
     clear_canvas()
@@ -48,9 +51,21 @@ while running:
         character.clip_draw(frame * 100, 0, 100, 100, x, y)
     elif dir_x > 0:
         character.clip_draw(frame * 100, 100, 100, 100, x, y)
+    elif (dir_x == 0 and dir_y < 0):
+        if last_dir == 'left':
+            character.clip_draw(frame * 100, 0, 100, 100, x, y)
+        else:
+            character.clip_draw(frame * 100, 100, 100, 100, x, y)
+    elif dir_x == 0 and dir_y > 0:
+        if last_dir == 'right':
+            character.clip_draw(frame * 100, 100, 100, 100, x, y)
+        else:
+            character.clip_draw(frame * 100, 0, 100, 100, x, y)
     else:
-        character.clip_draw(frame * 100, 200, 100, 100, x, y)
-
+        if last_dir == 'left':
+            character.clip_draw(frame * 100, 200, 100, 100, x, y)
+        else:
+            character.clip_draw(frame * 100, 300, 100, 100, x, y)
 
     update_canvas()
     handle_events()
@@ -62,12 +77,14 @@ while running:
         x = 30
     elif x > 1250:
         x = 1250
+
     if y < 40:
         y = 40
-    elif y > 984:
-        y = 984
+    elif y > 994:
+        y = 994
 
     frame = (frame + 1) % 8
+
     delay(0.05)
 
 close_canvas()
