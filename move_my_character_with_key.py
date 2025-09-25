@@ -84,7 +84,6 @@ while running:
         y = 994
 
     frame = (frame + 1) % 8
-
     delay(0.05)
 
 close_canvas()
